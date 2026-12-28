@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Submit a Case</h1>
+<form method="post" class="form">
+  <label>Title <input name="title" required placeholder="e.g. Private photo shared without consent"></label>
+  <label>Category
+    <select name="category">
+      <option>Non-consensual sharing</option><option>Harassment</option>
+      <option>Doxxing / private data</option><option>Impersonation</option><option>Other</option>
+    </select></label>
+  <label>Description <textarea name="description" rows="4"></textarea></label>
+  <label>Platform <input name="platform" value="Telegram"></label>
+  <label>Content type
+    <select name="content_type"><option>Text</option><option>Photo</option><option>Video</option><option>Other</option></select></label>
+  <label>Message reference (URL you are reporting) <input name="message_reference" placeholder="https://t.me/..."></label>
+  <button class="btn" type="submit">Create case</button>
+</form>
+{% endblock %}

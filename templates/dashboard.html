@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}
+<h1>Dashboard</h1>
+<p>Telegram bot: <strong>{{ "configured ✅" if bot_configured else "not configured — set TELEGRAM_BOT_TOKEN in .env" }}</strong></p>
+<div class="grid">
+  <div class="card stat"><span>{{ stats.cases }}</span><small>My cases</small></div>
+  <div class="card stat"><span>{{ stats.sources }}</span><small>Active Telegram sources</small></div>
+  <div class="card stat"><span>{{ stats.new_events }}</span><small>New Telegram events</small></div>
+  <div class="card stat"><span>{{ stats.draft_reports }}</span><small>Draft reports</small></div>
+</div>
+<h2>Quick actions</h2>
+<p>
+  <a class="btn" href="{{ url_for('cases.submit_case') }}">Submit a case</a>
+  <a class="btn secondary" href="{{ url_for('telegram.telegram_dashboard') }}">Connect Telegram source</a>
+  <a class="btn secondary" href="{{ url_for('telegram.telegram_events') }}">Review events</a>
+</p>
+<h2>Recent notifications</h2>
+{% if notifications %}
+  <ul class="list">{% for n in notifications %}<li>{{ n.created_at }} — {{ n.message.split('\n')[0] }} {% if not n.is_read %}<em>(new)</em>{% endif %}</li>{% endfor %}</ul>
+{% else %}<p class="muted">No notifications yet. Events from your registered sources will appear here.</p>{% endif %}
+<div class="notice">⚠️ <strong>Safety design:</strong> Telegram events are recorded as references/metadata only and start as
+“new”. A person must review each one before any report is prepared. Telegram content is never sent to the AI demo.</div>
+{% endblock %}

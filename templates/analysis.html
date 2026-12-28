@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<h1>Text Analysis Demo</h1>
+<div class="notice">For <strong>independently sourced, consented test data only</strong>.
+This demo is never fed Telegram content.</div>
+<form method="post" class="form">
+  <label>Sample text <textarea name="text" rows="5" placeholder="Paste a harmless test sentence here…"></textarea></label>
+  <button class="btn" type="submit">Analyze</button>
+</form>
+{% if result %}
+<div class="card"><strong>Risk level:</strong> {{ result.risk_level }}
+<br><strong>Labels:</strong> {{ result.labels or "none" }}
+<br><strong>Matched keywords:</strong> {{ result.matched_keywords or "none" }}
+<br><small>{{ result.explanation }}</small></div>
+{% endif %}
+{% endblock %}

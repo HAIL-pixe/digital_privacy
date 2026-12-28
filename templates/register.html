@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>Register</h1>
+<form method="post" class="form">
+  <label>Full name <input name="full_name" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Password (min. 8 characters) <input type="password" name="password" minlength="8" required></label>
+  <label>Your Telegram chat ID (optional, for bot alerts — message your bot /start first, then get it via getUpdates)
+    <input name="telegram_chat_id"></label>
+  <button class="btn" type="submit">Register</button>
+</form>
+{% endblock %}

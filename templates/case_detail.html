@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<h1>CASE-{{ "%04d"|format(case.case_id) }} — {{ case.title }}</h1>
+<p><strong>Category:</strong> {{ case.category or "—" }} · <strong>Platform:</strong> {{ case.platform or "—" }} ·
+<strong>Content:</strong> {{ case.content_type or "—" }} · <strong>Status:</strong> {{ case.status }}</p>
+{% if case.description %}<p>{{ case.description }}</p>{% endif %}
+{% if case.message_reference %}<p>Reference: {{ case.message_reference }}</p>{% endif %}
+<h2>Linked Telegram events</h2>
+{% if events %}<ul class="list">{% for e in events %}<li>{{ e.content_type }} — {{ e.message_reference }} ({{ e.review_status }})</li>{% endfor %}</ul>
+{% else %}<p class="muted">No linked events yet. Link one by generating a removal report from the Telegram Events page.</p>{% endif %}
+<p><a href="{{ url_for('cases.case_list') }}">← All cases</a></p>
+{% endblock %}

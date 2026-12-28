@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% block content %}
+<h1>Telegram Integration</h1>
+<p>Bot status: <strong>{{ bot_status }}</strong></p>
+<div class="notice">
+  <strong>Before you register a source:</strong>
+  <ol>
+    <li>Create a bot with <em>@BotFather</em> (/newbot) and put its token in <code>.env</code> (never commit it).</li>
+    <li>Add the bot to your public group/channel — as admin, or disable its privacy mode in BotFather for groups.</li>
+    <li>Send a test message in the group/channel, then note the chat ID (from <code>getUpdates</code>).</li>
+    <li>Register the source below. Only registered sources are recorded; everything else is ignored.</li>
+  </ol>
+  A public group is <em>not</em> automatically readable by every bot — the Bot API only delivers updates
+  from chats your bot is in and permitted to see. Never bypass Telegram's access controls.
+</div>
+<h2>Register a public source</h2>
+<form method="post" action="{{ url_for('telegram.register_source') }}" class="form">
+  <label>Chat ID <input name="chat_id" required placeholder="-1001234567890"></label>
+  <label>Chat title <input name="chat_title" placeholder="My public group"></label>
+  <label>Public username (optional, for t.me links) <input name="username" placeholder="mygroup"></label>
+  <label>Type <select name="chat_type"><option>group</option><option>supergroup</option><option>channel</option></select></label>
+  <button class="btn" type="submit">Register source</button>
+</form>
+<h2>Registered sources</h2>
+{% if sources %}<table class="table"><tr><th>Title</th><th>Chat ID</th><th>Type</th><th>Active</th><th></th></tr>
+{% for s in sources %}<tr><td>{{ s.chat_title or "—" }}</td><td>{{ s.chat_id }}</td><td>{{ s.chat_type or "—" }}</td><td>{{ "Yes" if s.is_active in (1, True) else "No" }}</td>
+<td><form method="post" action="{{ url_for('telegram.toggle_source', source_id=s.source_id) }}"><button class="btn small secondary">{{ "Deactivate" if s.is_active in (1, True) else "Activate" }}</button></form></td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No sources registered yet.</p>{% endif %}
+<p><a class="btn secondary" href="{{ url_for('telegram.telegram_events') }}">View Telegram events →</a></p>
+{% endblock %}

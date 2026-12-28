@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>digital_privacy</h1>
+<p><strong>Digital Privacy Guardian</strong> — AI-powered digital privacy protection &amp; harmful-content removal assistance.</p>
+<p>Help users identify harmful content, monitor <strong>authorized public</strong> Telegram
+groups/channels, get notified, and prepare removal reports — with human review at every step.</p>
+<div class="grid">
+  <div class="card"><h3>🌐 Internet Content Protection</h3><p>Case management + analysis on independently sourced, consented datasets.</p></div>
+  <div class="card"><h3>✈️ Telegram Protection</h3><p>Bot API integration for groups/channels where your bot is authorized. Text, photo &amp; video <em>references</em> monitored.</p></div>
+  <div class="card"><h3>📄 Removal Assistance</h3><p>Draft reporting documents generated for you to review and submit yourself.</p></div>
+</div>
+<p><a class="btn" href="{{ url_for('auth.register') }}">Create an account</a>
+   <a class="btn secondary" href="{{ url_for('auth.login') }}">Log in</a></p>
+{% endblock %}

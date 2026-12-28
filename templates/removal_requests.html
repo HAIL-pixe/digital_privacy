@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h1>Removal Reports</h1>
+<p class="muted">Drafts are templates for you to review and submit yourself via Telegram's reporting mechanism.
+Submitting here only tracks status — nothing is sent to Telegram automatically.</p>
+{% if reports %}
+<table class="table"><tr><th>Report</th><th>Case</th><th>Content</th><th>Status</th><th>Update status</th><th></th></tr>
+{% for r in reports %}<tr>
+<td>#{{ r.telegram_report_id }}</td><td>{{ r.case_title }}</td><td>{{ r.content_type }}<br><small>{{ r.message_reference }}</small></td>
+<td><span class="badge">{{ r.report_status }}</span>{% if r.submitted_at %}<br><small>submitted {{ r.submitted_at }}</small>{% endif %}</td>
+<td><form method="post" action="{{ url_for('removal.update_report_status', report_id=r.telegram_report_id) }}" class="inline-form">
+<select name="report_status">{% for s in statuses %}<option value="{{ s }}" {% if s==r.report_status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<input name="platform_reference" placeholder="Platform ref (optional)">
+<button class="btn small secondary" type="submit">Save</button></form></td>
+<td><a class="btn small" href="{{ url_for('removal.download_report', report_id=r.telegram_report_id) }}">Download .txt</a></td>
+</tr>{% endfor %}</table>
+{% else %}<p class="muted">No reports yet. Generate one from a Telegram event (link it to a case first).</p>{% endif %}
+{% endblock %}

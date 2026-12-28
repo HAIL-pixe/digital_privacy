@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>My Cases</h1>
+{% if cases %}<table class="table"><tr><th>ID</th><th>Title</th><th>Category</th><th>Platform</th><th>Status</th><th></th></tr>
+{% for c in cases %}<tr><td>CASE-{{ "%04d"|format(c.case_id) }}</td><td>{{ c.title }}</td><td>{{ c.category or "—" }}</td><td>{{ c.platform or "—" }}</td><td>{{ c.status }}</td><td><a href="{{ url_for('cases.case_detail', case_id=c.case_id) }}">View</a></td></tr>{% endfor %}</table>
+{% else %}<p class="muted">No cases yet.</p>{% endif %}
+<p><a class="btn" href="{{ url_for('cases.submit_case') }}">Submit a case</a></p>
+{% endblock %}
